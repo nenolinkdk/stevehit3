@@ -1,0 +1,292 @@
+:root {
+  color-scheme: dark;
+  --panel: rgba(22, 30, 28, 0.88);
+  --line: rgba(255, 255, 255, 0.18);
+  --text: #f7f3df;
+  --muted: #c8d2c4;
+  --accent: #ffd45c;
+  --danger: #ff6a52;
+  --grass: #3a7d45;
+  --stone: #6e7378;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #1a2622;
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  touch-action: none;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:
+    linear-gradient(180deg, rgba(28, 47, 43, 0.6), rgba(18, 26, 24, 0.94)),
+    repeating-linear-gradient(90deg, #24352f 0 34px, #21312c 34px 68px);
+}
+
+.game-frame {
+  position: relative;
+  width: min(100vw, 520px);
+  height: 100dvh;
+  max-height: 960px;
+  overflow: hidden;
+  background: #2e5f3c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 46px;
+  gap: 6px;
+  padding: max(8px, env(safe-area-inset-top)) 8px 6px;
+  background: linear-gradient(180deg, rgba(19, 28, 26, 0.94), rgba(19, 28, 26, 0.62));
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.stat strong {
+  font-size: 18px;
+  line-height: 1.05;
+}
+
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  align-self: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--line);
+  font-weight: 900;
+}
+
+.brand-mark {
+  position: absolute;
+  right: 10px;
+  bottom: calc(198px + env(safe-area-inset-bottom));
+  z-index: 2;
+  width: 58px;
+  height: auto;
+  opacity: 0.78;
+  mix-blend-mode: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-height: 700px) {
+  .brand-mark {
+    bottom: calc(170px + env(safe-area-inset-bottom));
+  }
+}
+
+.weapon-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+}
+
+.weapon {
+  height: 54px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid transparent;
+}
+
+.weapon span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.weapon small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.weapon.selected {
+  color: #201700;
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom);
+  z-index: 4;
+  height: 108px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 10px;
+  padding: 10px 12px 14px;
+  background: linear-gradient(180deg, rgba(16, 24, 22, 0), rgba(16, 24, 22, 0.88) 22%, rgba(16, 24, 22, 0.96));
+}
+
+.move-btn,
+.shoot-btn {
+  height: 82px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.22);
+  font-weight: 950;
+}
+
+.move-btn {
+  background: #365d8f;
+  font-size: 54px;
+  line-height: 1;
+}
+
+.shoot-btn {
+  background: #d94b38;
+  letter-spacing: 0;
+  font-size: 23px;
+}
+
+.move-btn:active,
+.shoot-btn:active,
+.weapon:active,
+.icon-btn:active {
+  transform: translateY(2px);
+  filter: brightness(1.08);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(12, 19, 18, 0.58);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-panel {
+  width: min(100%, 360px);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(26, 34, 31, 0.94);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  text-align: center;
+}
+
+.overlay-panel h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.overlay-panel p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.overlay-panel button {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #221900;
+  font-weight: 900;
+}
+
+@media (max-height: 700px) {
+  .weapon-bar {
+    bottom: calc(94px + env(safe-area-inset-bottom));
+  }
+
+  .controls {
+    height: 92px;
+    padding-bottom: 10px;
+  }
+
+  .move-btn,
+  .shoot-btn {
+    height: 68px;
+  }
+
+  .weapon {
+    height: 48px;
+  }
+}
+
+@media (min-width: 760px) {
+  .game-frame {
+    height: min(100dvh, 920px);
+    border-radius: 8px;
+  }
+}

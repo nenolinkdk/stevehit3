@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#203a2d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Steve Mobforsvar</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-frame" aria-label="Steve Mobforsvar">
+      <div class="topbar">
+        <div class="stat"><span>Point</span><strong id="score">0</strong></div>
+        <div class="stat"><span>Sværhed</span><strong id="level">1</strong></div>
+        <div class="stat"><span>Skudte</span><strong id="kills">0</strong></div>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause">II</button>
+      </div>
+
+      <canvas id="game" width="720" height="1280" aria-label="Spilområde"></canvas>
+      <img class="brand-mark" src="./ndaki-games.png" alt="Ndaki Games">
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-panel">
+          <h1>Steve Mobforsvar</h1>
+          <p>Hold mobs væk fra Steve. Hakken giver flest point, og en sjælden diamant giver 100.</p>
+          <button id="startBtn" type="button">Start spil</button>
+        </div>
+      </div>
+
+      <div class="weapon-bar" aria-label="Vælg våben">
+        <button class="weapon selected" data-weapon="bow" type="button" aria-label="Bue gange 3"><span>🏹</span><small>Bue x3</small></button>
+        <button class="weapon" data-weapon="pickaxe" type="button" aria-label="Hakke gange 5"><span>⛏</span><small>Hakke x5</small></button>
+        <button class="weapon" data-weapon="sword" type="button" aria-label="Sværd gange 4"><span>⚔</span><small>Sværd x4</small></button>
+        <button class="weapon" data-weapon="axe" type="button" aria-label="Økse gange 2"><span>🪓</span><small>Økse x2</small></button>
+        <button class="weapon" data-weapon="hands" type="button" aria-label="Hænder gange 1"><span>✋</span><small>Hånd x1</small></button>
+      </div>
+
+      <div class="controls" aria-label="Spilknapper">
+        <button id="leftBtn" class="move-btn" type="button" aria-label="Gå til venstre">‹</button>
+        <button id="shootBtn" class="shoot-btn" type="button" aria-label="Skyd">SKYD</button>
+        <button id="rightBtn" class="move-btn" type="button" aria-label="Gå til højre">›</button>
+      </div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
