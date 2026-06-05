@@ -3,10 +3,13 @@
   "short_name": "Mobforsvar",
   "description": "Ndaki Games: et Android-venligt blokspil med Steve, mobs, diamantbonus og våbenvalg.",
   "start_url": "./index.html",
+  "id": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1a2622",
   "theme_color": "#203a2d",
+  "categories": ["games"],
   "icons": [
     {
       "src": "./ndaki-icon-192.png",
@@ -19,6 +22,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./install-preview.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
     }
   ]
 }

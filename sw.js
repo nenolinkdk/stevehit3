@@ -1,4 +1,4 @@
-const CACHE_NAME = "steve-mobforsvar-v3";
+const CACHE_NAME = "steve-mobforsvar-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,10 @@ const ASSETS = [
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
-  "./ndaki-games.png"
+  "./ndaki-games.png",
+  "./ndaki-icon-192.png",
+  "./ndaki-icon-512.png",
+  "./install-preview.png"
 ];
 
 self.addEventListener("install", (event) => {

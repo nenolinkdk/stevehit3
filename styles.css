@@ -255,13 +255,36 @@ button {
   line-height: 1.35;
 }
 
+.install-logo {
+  width: 64px;
+  height: auto;
+  display: block;
+  margin: 0 auto 14px;
+  border-radius: 8px;
+}
+
 .overlay-panel button {
   width: 100%;
   min-height: 54px;
+  margin-top: 8px;
   border-radius: 8px;
   background: var(--accent);
   color: #221900;
   font-weight: 900;
+}
+
+.overlay-panel .install-btn {
+  background: #69ecff;
+  color: #06262d;
+}
+
+.install-hint {
+  display: block;
+  min-height: 18px;
+  margin-top: 10px;
+  color: rgba(247, 243, 223, 0.72);
+  font-size: 12px;
+  line-height: 1.25;
 }
 
 @media (max-height: 700px) {

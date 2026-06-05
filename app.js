@@ -8,6 +8,8 @@
   const killsEl = document.getElementById("kills");
   const overlay = document.getElementById("overlay");
   const startBtn = document.getElementById("startBtn");
+  const installBtn = document.getElementById("installBtn");
+  const installHint = document.getElementById("installHint");
   const pauseBtn = document.getElementById("pauseBtn");
   const shootBtn = document.getElementById("shootBtn");
   const leftBtn = document.getElementById("leftBtn");
@@ -33,6 +35,7 @@
   ];
   const diamondType = { name: "Diamant", color: "#69ecff", accent: "#ffffff", hp: 1, speed: 86, size: 48, points: 100, bonus: true };
   let audioCtx = null;
+  let deferredInstallPrompt = null;
 
   const state = {
     running: false,
@@ -79,6 +82,11 @@
     pauseBtn.textContent = "II";
     overlay.classList.add("hidden");
     updateStats();
+  }
+
+  function updateInstallUi(message) {
+    if (!installHint) return;
+    installHint.textContent = message;
   }
 
   function unlockAudio() {
@@ -504,6 +512,16 @@
   });
 
   startBtn.addEventListener("click", resetGame);
+  installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      updateInstallUi("Tryk Chrome-menuen og vælg Føj til startskærm.");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice.catch(() => {});
+    deferredInstallPrompt = null;
+    installBtn.hidden = true;
+  });
   pauseBtn.addEventListener("click", () => {
     if (!state.running) return;
     state.paused = !state.paused;
@@ -523,6 +541,24 @@
   });
 
   window.addEventListener("resize", fitCanvas);
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installBtn.hidden = false;
+    updateInstallUi("Klar til installation på Android.");
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installBtn.hidden = true;
+    updateInstallUi("Installeret på telefonen.");
+  });
+
+  if (location.protocol === "file:") {
+    updateInstallUi("Filen kan spilles her, men installation kræver HTTPS.");
+  } else if (!window.isSecureContext && location.hostname !== "localhost") {
+    updateInstallUi("Installation kræver HTTPS på Android.");
+  }
+
   fitCanvas();
   updateStats();
   requestAnimationFrame(loop);
